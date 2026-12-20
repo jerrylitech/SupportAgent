@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's SupportAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Customer context" data-zh="客户上下文">Customer context</h3>
           <p data-en="Conversations, tickets, policies, account and order events." data-zh="会话、工单、政策、账户与订单事件。">Conversations, tickets, policies, account and order events.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="Understand intent" data-zh="理解意图">Understand intent</h3>
           <p data-en="Intent detection, response planning, policy reasoning." data-zh="意图识别、回复规划与政策推理。">Intent detection, response planning, policy reasoning.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Learn resolution" data-zh="学习解决">Learn resolution</h3>
           <p data-en="Resolved-case SFT and policy-adherence preference learning." data-zh="已解决案例 SFT 与政策遵循偏好学习。">Resolved-case SFT and policy-adherence preference learning.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Live assistance" data-zh="实时协助">Live assistance</h3>
           <p data-en="Streaming responses, retrieval, action selection." data-zh="流式回复、检索与动作选择。">Streaming responses, retrieval, action selection.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Safe actions" data-zh="安全执行">Safe actions</h3>
           <p data-en="Order, refund, CRM and escalation tools." data-zh="订单、退款、CRM 与升级工具。">Order, refund, CRM and escalation tools.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Resolution quality" data-zh="解决质量">Resolution quality</h3>
           <p data-en="Accuracy, safety, compliance and successful resolution." data-zh="准确性、安全性、合规与成功解决率。">Accuracy, safety, compliance and successful resolution.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Jailbreak and PII extraction drills" data-zh="越狱与 PII 提取演练">Jailbreak and PII extraction drills</h3>
+          <p data-en="Red teams attempt refund jailbreaks and PII extraction; blue teams verify entitlement checks, redaction and escalation rules before release." data-zh="红队尝试退款越狱与 PII 提取；蓝队在上线前校验权限核对、脱敏与升级规则。">Red teams attempt refund jailbreaks and PII extraction; blue teams verify entitlement checks, redaction and escalation rules before release.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Containment SLOs and canaries" data-zh="解决率 SLO 与金丝雀">Containment SLOs and canaries</h3>
+          <p data-en="Containment-rate and escalation SLOs, intent-mix drift monitors and policy canaries with rollback." data-zh="自助解决率与升级 SLO、意图分布漂移监控，策略金丝雀支持回滚。">Containment-rate and escalation SLOs, intent-mix drift monitors and policy canaries with rollback.</p>
         </article></div>
     </section>
   </main>
